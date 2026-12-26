@@ -1251,13 +1251,11 @@ html body .sharebtn .shi{border:1.5px solid #F4B522!important}
 html body .hhome .brand{margin-top:-34px!important}
 </style><style>
 .wrap.pweek{padding-top:12px}
-.wk1{display:inline-block;font-size:15px;font-weight:800;color:#0E2E36;margin:0 2px 12px;padding-bottom:7px;border-bottom:2px solid #0E2E36}
-.fcard{display:flex;align-items:center;gap:12px;background:none;border:0;box-shadow:none;border-radius:0;padding:0;min-height:56px;text-decoration:none;color:inherit;width:100%;box-sizing:border-box}
-.fic{flex:0 0 auto;width:46px;height:46px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(135deg,#22A89B,#00877E);color:#fff;font-size:11px;font-weight:800;letter-spacing:.5px}
-.fmeta{flex:1 1 auto;min-width:0;display:block;text-align:right}
-.fname{display:block;font-size:15px;font-weight:800;color:#0E2E36;line-height:1.5}
-.fsz{display:block;font-size:11.5px;color:#3F6E72;margin-top:3px}
-.fbtn{flex:0 0 auto;background:linear-gradient(135deg,#22A89B,#00877E);color:#fff;font-size:12.5px;font-weight:700;padding:9px 14px;border-radius:12px;box-shadow:0 6px 14px rgba(0,34,30,.18)}
+.wk1{text-align:center;margin:2px 0 12px}
+.wk1t{display:inline-block;font-size:15px;font-weight:800;color:#0E2E36;padding-bottom:7px;border-bottom:2px solid #0E2E36}
+.pvwrap{display:block;padding:0 12px 18px}
+.pvwrap canvas{display:block;width:100%;height:auto;margin:0 auto 12px;border-radius:10px;background:#fff;box-shadow:0 6px 18px rgba(14,46,54,.14)}
+.pvld,.pverr{text-align:center;color:#3F6E72;font-size:12.5px;padding:26px 0}
 </style>
 </head>
 <body>
@@ -2779,16 +2777,49 @@ SC.prep=function(){
  w+wrapClose;
 };
 SC.perf=function(){
+ setTimeout(function(){try{perfPDF();}catch(e){}},60);
  return '<div class="shead">'+hero(L('الأداءات اليومية','Daily Performance'),L('الأداء الصفي والمنزلي اليومي','Daily class and home performance'))+'</div>'+
  '<div class="wrap pweek">'+
- '<div class="wk1">'+L('الأسبوع الأول','Week 1')+'</div>'+
- '<a class="fcard" href="perf-week1.pdf" target="_blank" rel="noopener">'+
-  '<span class="fic">PDF</span>'+
-  '<span class="fmeta"><span class="fname">'+L('الأداءات اليومية — الأسبوع الأول','Daily performance — Week 1')+'</span>'+
-  '<span class="fsz">'+L('PDF · ٤٧ كيلوبايت · صفحة A4 واحدة','PDF · 47 KB · one A4 page')+'</span></span>'+
-  '<span class="fbtn">'+L('فتح','Open')+'</span>'+
- '</a></div>';
+ '<div class="wk1"><span class="wk1t">'+L('الأسبوع الأول','Week 1')+'</span></div>'+
+ '<div class="pvwrap" id="pvWrap"><div class="pvld">'+L('بيتحمّل…','Loading…')+'</div></div>'+
+ '</div>';
 };
+function perfPDF(){
+ var wrap=document.getElementById('pvWrap');
+ if(!wrap||wrap.getAttribute('data-on'))return;
+ wrap.setAttribute('data-on','1');
+ var DPR=Math.max(1,Math.min(3,window.devicePixelRatio||1));
+ var fail=function(t){wrap.innerHTML='<div class="pverr">'+t+'</div>';};
+ var go=function(){
+  try{pdfjsLib.GlobalWorkerOptions.workerSrc='pdfjs/pdf.worker.min.js';}catch(e){}
+  pdfjsLib.getDocument({url:'perf-week1.pdf',cMapUrl:'pdfjs/cmaps/',cMapPacked:true,standardFontDataUrl:'pdfjs/standard_fonts/'}).promise.then(function(doc){
+   wrap.innerHTML='';
+   var i=1;
+   var step=function(){
+    if(i>doc.numPages)return;
+    doc.getPage(i).then(function(pg){
+     var base=pg.getViewport({scale:1});
+     var W=Math.max(200,(wrap.clientWidth||340)-24);
+     var v=pg.getViewport({scale:W/base.width});
+     var c=document.createElement('canvas');
+     c.className='pvc';
+     c.width=Math.floor(v.width*DPR);c.height=Math.floor(v.height*DPR);
+     c.style.width='100%';c.style.height='auto';
+     wrap.appendChild(c);
+     var ctx=c.getContext('2d');try{ctx.direction='ltr';}catch(e){}
+     pg.render({canvasContext:ctx,viewport:v,transform:DPR!==1?[DPR,0,0,DPR,0,0]:null}).promise.then(function(){i++;step();});
+    },function(){i++;step();});
+   };
+   step();
+  },function(){fail(L('مش قادر أحمّل ورقة الأسبوع','Could not load the week sheet'));});
+ };
+ if(window.pdfjsLib)return go();
+ var sc=document.createElement('script');
+ sc.src='pdfjs/pdf.min.js';
+ sc.onload=go;
+ sc.onerror=function(){fail(L('مش قادر أحمّل عارض الملفات','Could not load the viewer'));};
+ document.head.appendChild(sc);
+}
 SC.assess=function(){
  var w='';
  for(var i=1;i<=5;i++){w+=card({t:L('تقييم الأسبوع '+GRN[i],'Week '+i+' Assessment'),s:L('ورقتان · اختيار من متعدد','2 sheets · multiple choice'),icon:I.cal,attrs:' data-go="file"'});}
