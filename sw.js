@@ -1,6 +1,6 @@
 /* مرشد المعلم — service worker
    يخزّن التطبيق على التليفون أول مرة يفتح بالنت، وبعد كده يفتح أوفلاين. */
-var CACHE = 'morshed-v957';
+var CACHE = 'morshed-colors-v1';
 var ASSETS = [
   './',
   './index.html',
@@ -32,13 +32,20 @@ var ASSETS = [
   './prep/models/c-rose.jpg',
   './prep/models/c-gold.jpg',
   './prep/models/c-lilac.jpg',
-  './prep/ar-mubtada.jpg'
+  './prep/ar-mubtada.jpg',
+  './perf-week1.pdf',
+  './perf-week1-assess.pdf'
 ];
 
 self.addEventListener('install', function (e) {
+  /* كل ملف لوحده: لو أي ملف ناقص على السيرفر مايوقفش تنصيب النسخة الجديدة */
   e.waitUntil(
     caches.open(CACHE)
-      .then(function (c) { return c.addAll(ASSETS); })
+      .then(function (c) {
+        return Promise.all(ASSETS.map(function (u) {
+          return c.add(new Request(u, { cache: 'reload' })).catch(function () { return null; });
+        }));
+      })
       .then(function () { return self.skipWaiting(); })
   );
 });
@@ -71,7 +78,8 @@ self.addEventListener('fetch', function (e) {
 
     /* الشبكة الأول: أي تعديل جديد يظهر على طول.
        لو النت بطيء أكتر من ٢.٥ ثانية نعرض المحفوظ، والتحديث يكمل في الخلفية. */
-    var net = fetch(req).then(function (res) {
+    var isDoc = (req.mode === 'navigate') || (req.destination === 'document') || /\.html$/.test(url.pathname);
+    var net = fetch(req, isDoc ? {cache:'no-store'} : undefined).then(function (res) {
       if (res && res.status === 200 && res.type === 'basic') {
         cache.put(req, res.clone());
       }
@@ -80,7 +88,6 @@ self.addEventListener('fetch', function (e) {
 
     /* صفحات HTML: من الشبكة دايماً لو النت شغال، والكاش للطوارئ بس —
        عشان أي تعديل في صفحة يظهر على طول من غير ما يعلق على نسخة قديمة. */
-    var isDoc = (req.mode === 'navigate') || (req.destination === 'document') || /\.html$/.test(url.pathname);
     if (hit && isDoc) {
       var freshDoc = await net;
       return freshDoc || hit;

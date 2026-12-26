@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<title>تحديث مرشد المعلم</title>
+<style>
+  html,body{margin:0;height:100%;background:linear-gradient(150deg,#12B7AA 0%,#00A99D 45%,#00877E 100%)}
+  body{display:grid;place-items:center;font-family:"Noto Kufi Arabic","Tajawal",system-ui,sans-serif;color:#fff}
+  .b{text-align:center}
+  .sp{width:34px;height:34px;margin:0 auto 14px;border-radius:50%;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;animation:r .8s linear infinite}
+  @keyframes r{to{transform:rotate(360deg)}}
+  .t{font-size:15px;font-weight:700}
+  .s{font-size:11.5px;opacity:.85;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="b">
+  <div class="sp"></div>
+  <div class="t">بيتم تحديث التطبيق…</div>
+  <div class="s">ثانية واحدة وهيفتح على آخر نسخة</div>
+</div>
+<script>
+(function(){
+  var q='';
+  try{q=(location.search||'').replace(/^\?/,'');}catch(e){}
+  var keep=[];
+  q.split('&').forEach(function(p){
+    if(!p)return;
+    var k=p.split('=')[0];
+    if(k==='v'||k==='fresh'||k==='_')return;
+    keep.push(p);
+  });
+  var hasGuest=keep.some(function(p){return p.indexOf('guest=')===0;});
+  if(!hasGuest)keep.push('guest=1');
+  var target='./index.html?v='+Date.now()+(keep.length?('&'+keep.join('&')):'');
+
+  var moved=false;
+  function go(){ if(moved)return; moved=true; location.replace(target); }
+
+  var jobs=[];
+  try{
+    if('serviceWorker' in navigator && navigator.serviceWorker.getRegistrations){
+      jobs.push(navigator.serviceWorker.getRegistrations().then(function(rs){
+        return Promise.all(rs.map(function(r){return r.unregister().catch(function(){});}));
+      }).catch(function(){}));
+    }
+  }catch(e){}
+  try{
+    if(window.caches && caches.keys){
+      jobs.push(caches.keys().then(function(ks){
+        return Promise.all(ks.map(function(k){return caches.delete(k).catch(function(){});}));
+      }).catch(function(){}));
+    }
+  }catch(e){}
+
+  Promise.all(jobs).then(go,go);
+  setTimeout(go,1800);
+})();
+</script>
+</body>
+</html>
