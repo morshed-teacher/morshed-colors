@@ -1250,11 +1250,11 @@ html body .nh-tool{background:radial-gradient(120% 90% at 78% 6%,rgba(255,255,25
 html body .sharebtn .shi{border:1.5px solid #F4B522!important}
 html body .hhome .brand{margin-top:-34px!important}
 </style><style>
-.wrap.pweek{padding-top:12px}
-.wk1{text-align:center;margin:2px 0 12px}
+.wrap.pweek{padding:10px 0 0}
+.wk1{text-align:center;margin:0 0 8px}
 .wk1t{display:inline-block;font-size:15px;font-weight:800;color:#0E2E36;padding-bottom:7px;border-bottom:2px solid #0E2E36}
-.pvwrap{display:block;padding:0 12px 18px}
-.pvwrap canvas{display:block;width:100%;height:auto;margin:0 auto 12px;border-radius:10px;background:#fff;box-shadow:0 6px 18px rgba(14,46,54,.14)}
+.pvwrap{display:block;padding:0;min-height:calc(100vh - 200px)}
+.pvwrap canvas{display:block;width:100%;height:auto;margin:0;border-radius:0;background:#fff;box-shadow:none}
 .pvld,.pverr{text-align:center;color:#3F6E72;font-size:12.5px;padding:26px 0}
 </style>
 </head>
@@ -2799,7 +2799,7 @@ function perfPDF(){
     if(i>doc.numPages)return;
     doc.getPage(i).then(function(pg){
      var base=pg.getViewport({scale:1});
-     var W=Math.max(200,(wrap.clientWidth||340)-24);
+     var W=Math.max(200,(wrap.clientWidth||390));
      var v=pg.getViewport({scale:W/base.width});
      var c=document.createElement('canvas');
      c.className='pvc';
