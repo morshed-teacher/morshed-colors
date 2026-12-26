@@ -2794,6 +2794,7 @@ SC.perf=function(){
 function stickRow(){try{var h=document.querySelector('.shead.pvhead'),r=document.querySelector('.wk1');if(!h||!r)return;var t=Math.round(h.getBoundingClientRect().height)+'px';if(r.style.top!==t)r.style.top=t;}catch(e){}}
 function stickRowWatch(){try{var h=document.querySelector('.shead.pvhead');if(!h)return;stickRow();if(window.ResizeObserver){if(!h.__sro){h.__sro=new ResizeObserver(function(){stickRow();});h.__sro.observe(h);}var r=document.querySelector('.wk1');if(r&&!r.__sro){r.__sro=new ResizeObserver(function(){stickRow();});r.__sro.observe(r);}}if(!window.__stickWin){window.__stickWin=1;window.addEventListener('resize',stickRow);window.addEventListener('orientationchange',stickRow);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){stickRow();});}setTimeout(stickRow,300);setTimeout(stickRow,1200);setTimeout(stickRow,2500);}catch(e){}}
 var PV={perf:['perf-w1-p1.jpg','perf-w1-p2.jpg','perf-w1-p3.jpg'],
+        perfSolved:null,
         assess:['assess-w1-p1.jpg','assess-w1-p2.jpg'],
         solved:['solved-w1-p1.jpg','solved-w1-p2.jpg']};
 var __pvT=0,__pvX=0,__pvY=0,__pvS=0,__pvM=false,__pvSw=0;
@@ -2857,9 +2858,25 @@ function assessToggle(){
  w.removeAttribute('data-on');
  w.innerHTML='<div class="pvld">'+L('بيتحمّل…','Loading…')+'</div>';
  imgInline('pvWrapA',ASSESS_SOLVED?PV.solved:PV.assess);
+ var b=document.querySelector('.wk1r');
+ if(b)b.textContent=ASSESS_SOLVED?L('التقييم','The test'):L('حل التقييم','Solve the test');
 }
 function perfSub(){return L('اللغة العربية · الصف الثاني الابتدائي · الترم الأول','Arabic · Grade 2 Primary · Term 1');}
-function perfSolve(){try{window.mrToast(window.mrT('النسخة المحلولة هتتضاف قريب','The solved copy is coming soon'));}catch(e){}}
+var PERF_SOLVED=false;
+function perfSolve(){
+ if(!PV.perfSolved||!PV.perfSolved.length){
+  try{window.mrToast(window.mrT('النسخة المحلولة هتتضاف قريب','The solved copy is coming soon'));}catch(e){}
+  return;
+ }
+ PERF_SOLVED=!PERF_SOLVED;
+ var w=document.getElementById('pvWrap');
+ if(!w)return;
+ w.removeAttribute('data-on');
+ w.innerHTML='<div class="pvld">'+L('بيتحمّل…','Loading…')+'</div>';
+ imgInline('pvWrap',PERF_SOLVED?PV.perfSolved:PV.perf);
+ var b=document.querySelector('.wk1r');
+ if(b)b.textContent=PERF_SOLVED?L('الأداءات','The drills'):L('حل الأداءات','Solve the drills');
+}
 try{window.assessToggle=assessToggle;window.assessPDF=assessPDF;window.pdfInline=pdfInline;window.imgInline=imgInline;window.perfSolve=perfSolve;
     window.mrToast=toast;window.mrT=T;window.stickRow=stickRow;
     window.addEventListener('resize',function(){stickRow();});}catch(e){}
