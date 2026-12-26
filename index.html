@@ -2785,15 +2785,17 @@ SC.perf=function(){
  '<div class="pvwrap" id="pvWrap"><div class="pvld">'+L('بيتحمّل…','Loading…')+'</div></div>'+
  '</div>';
 };
-function perfPDF(){
- var wrap=document.getElementById('pvWrap');
+function perfPDF(){pdfInline('pvWrap','perf-week1.pdf');}
+function assessPDF(){pdfInline('pvWrapA','perf-week1-assess.pdf');}
+function pdfInline(id,file){
+ var wrap=document.getElementById(id);
  if(!wrap||wrap.getAttribute('data-on'))return;
  wrap.setAttribute('data-on','1');
  var DPR=Math.max(1,Math.min(3,window.devicePixelRatio||1));
  var fail=function(t){wrap.innerHTML='<div class="pverr">'+t+'</div>';};
  var go=function(){
   try{pdfjsLib.GlobalWorkerOptions.workerSrc='pdfjs/pdf.worker.min.js';}catch(e){}
-  pdfjsLib.getDocument({url:'perf-week1.pdf',cMapUrl:'pdfjs/cmaps/',cMapPacked:true,standardFontDataUrl:'pdfjs/standard_fonts/'}).promise.then(function(doc){
+  pdfjsLib.getDocument({url:file,cMapUrl:'pdfjs/cmaps/',cMapPacked:true,standardFontDataUrl:'pdfjs/standard_fonts/'}).promise.then(function(doc){
    wrap.innerHTML='';
    var i=1;
    var step=function(){
@@ -2822,9 +2824,12 @@ function perfPDF(){
  document.head.appendChild(sc);
 }
 SC.assess=function(){
- var w='';
- for(var i=1;i<=5;i++){w+=card({t:L('تقييم الأسبوع '+GRN[i],'Week '+i+' Assessment'),s:L('ورقتان · اختيار من متعدد','2 sheets · multiple choice'),icon:I.cal,attrs:' data-go="file"'});}
- return hero(L('التقييم الأسبوعي','Weekly Assessment'),subline())+wrapOpen+sec(L('تقييمات الأسابيع','Weekly Assessments'),CNT(5,'تقييمات','Assessments'))+w+wrapClose;
+ setTimeout(function(){try{assessPDF();}catch(e){}},60);
+ return '<div class="shead">'+hero(L('التقييم الأسبوعي','Weekly Assessment'),subline())+'</div>'+
+ '<div class="wrap pweek">'+
+ '<div class="wk1"><span class="wk1t">'+L('الأسبوع الأول','Week 1')+'</span><span class="wk1r">'+L('حل التقييم','Solve the test')+'</span></div>'+
+ '<div class="pvwrap" id="pvWrapA"><div class="pvld">'+L('بيتحمّل…','Loading…')+'</div></div>'+
+ '</div>';
 };
 SC.packet=function(){
  return hero(L('ملزمة المرشد','Morshed Booklet'),subline())+wrapOpen+
@@ -2954,7 +2959,7 @@ try{var _q=new URLSearchParams(location.search);
  if(_q.get('go')==='msgs'){stack=[{n:'stage'},{n:'msgs'}];}
  if(_q.get('go')==='dm'){var _w=_q.get('who')||'';if(_w){try{clubDM=decodeURIComponent(_w);}catch(e){clubDM=_w;}stack=[{n:'stage'},{n:'dm'}];}}
 }catch(e){}
-var EMPTYV={dist:1,assess:1,cert:1,radio:1,holidays:1};
+var EMPTYV={dist:1,cert:1,radio:1,holidays:1};
 var EMPTYL={dist:['توزيعة المنهج','Curriculum Distribution'],perf:['الأداءات اليومية','Daily Performance','الأداء الصفي والمنزلي اليومي','Daily class and home performance'],assess:['التقييم الأسبوعي','Weekly Assessment'],cert:['عمل شهادة تقدير','Make a Certificate'],radio:['الإذاعة المدرسية','School Broadcast'],holidays:['الإجازات والعطلات الرسمية','Official Holidays']};
 function EMPTYVIEW(n){var a=EMPTYL[n]||['',''];return '<div class="shead">'+hero(L(a[0],a[1]),a[2]?L(a[2],a[3]):subline())+'</div><div class="wrap"></div>';}
 function render(){
