@@ -1251,9 +1251,12 @@ html body .sharebtn .shi{border:1.5px solid #F4B522!important}
 html body .hhome .brand{margin-top:-34px!important}
 </style><style>
 .wrap.pweek{padding:10px 0 0}
-.wk1{position:relative;display:flex;align-items:baseline;justify-content:space-between;padding:0 76px 0 16px;margin:0 0 10px;min-height:46px}
-.wk1t{display:inline-block;font-size:15px;font-weight:800;color:#0E2E36;padding-bottom:7px;border-bottom:2px solid #0E2E36}
-.wk1r{position:absolute;left:16px;top:28px;font-size:12px;font-weight:700;color:#2D6BD6}
+.wk1{position:relative;margin:0 0 10px;min-height:46px}
+.wk1t{position:absolute;left:16px;top:0;font-size:15px;font-weight:800;color:#0E2E36;white-space:nowrap}
+.wk1r{position:absolute;right:76px;top:28px;font-size:12px;font-weight:700;color:#2D6BD6;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;white-space:nowrap}
+html body .shead.pvhead{padding-bottom:34px!important}
+html body .shead.pvhead .hero{padding-bottom:88px!important}
+html body .shead.pvhead .htitle{margin-top:-86px!important}
 .pvwrap{display:block;padding:0;min-height:calc(100vh - 200px)}
 .pvwrap canvas{display:block;width:100%;height:auto;margin:0;border-radius:0;background:#fff;box-shadow:none}
 .pvld,.pverr{text-align:center;color:#3F6E72;font-size:12.5px;padding:26px 0}
@@ -2779,14 +2782,27 @@ SC.prep=function(){
 };
 SC.perf=function(){
  setTimeout(function(){try{perfPDF();}catch(e){}},60);
- return '<div class="shead">'+hero(L('الأداءات اليومية','Daily Performance'),L('الأداء الصفي والمنزلي اليومي','Daily class and home performance'))+'</div>'+
+ return '<div class="shead pvhead">'+hero(L('الأداءات اليومية','Daily Performance'),L('الأداء الصفي والمنزلي اليومي','Daily class and home performance')+'<br>'+perfSub())+'</div>'+
  '<div class="wrap pweek">'+
- '<div class="wk1"><span class="wk1t">'+L('الأسبوع الأول','Week 1')+'</span><span class="wk1r">'+L('حل الأداءات','Solve the drills')+'</span></div>'+
+ '<div class="wk1"><span class="wk1t">'+L('الأسبوع الأول','Week 1')+'</span><button type="button" class="wk1r" onclick="perfSolve()">'+L('حل الأداءات','Solve the drills')+'</button></div>'+
  '<div class="pvwrap" id="pvWrap"><div class="pvld">'+L('بيتحمّل…','Loading…')+'</div></div>'+
  '</div>';
 };
 function perfPDF(){pdfInline('pvWrap','perf-week1.pdf');}
-function assessPDF(){pdfInline('pvWrapA','perf-week1-assess.pdf');}
+function assessPDF(){pdfInline('pvWrapA',ASSESS_SOLVED?'perf-week1-assess-solved.pdf':'perf-week1-assess.pdf');}
+var ASSESS_SOLVED=false;
+function assessToggle(){
+ ASSESS_SOLVED=!ASSESS_SOLVED;
+ var w=document.getElementById('pvWrapA');
+ if(!w)return;
+ w.removeAttribute('data-on');
+ w.innerHTML='<div class="pvld">'+L('بيتحمّل…','Loading…')+'</div>';
+ pdfInline('pvWrapA',ASSESS_SOLVED?'perf-week1-assess-solved.pdf':'perf-week1-assess.pdf');
+}
+function perfSub(){return L('اللغة العربية · الصف الثاني الابتدائي · الترم الأول','Arabic · Grade 2 Primary · Term 1');}
+function perfSolve(){try{window.mrToast(window.mrT('النسخة المحلولة هتتضاف قريب','The solved copy is coming soon'));}catch(e){}}
+try{window.assessToggle=assessToggle;window.assessPDF=assessPDF;window.pdfInline=pdfInline;window.perfSolve=perfSolve;
+    window.mrToast=toast;window.mrT=T;}catch(e){}
 function pdfInline(id,file){
  var wrap=document.getElementById(id);
  if(!wrap||wrap.getAttribute('data-on'))return;
@@ -2825,9 +2841,9 @@ function pdfInline(id,file){
 }
 SC.assess=function(){
  setTimeout(function(){try{assessPDF();}catch(e){}},60);
- return '<div class="shead">'+hero(L('التقييم الأسبوعي','Weekly Assessment'),subline())+'</div>'+
+ return '<div class="shead pvhead">'+hero(L('التقييم الأسبوعي','Weekly Assessment'),perfSub())+'</div>'+
  '<div class="wrap pweek">'+
- '<div class="wk1"><span class="wk1t">'+L('الأسبوع الأول','Week 1')+'</span><span class="wk1r">'+L('حل التقييم','Solve the test')+'</span></div>'+
+ '<div class="wk1"><span class="wk1t">'+L('الأسبوع الأول','Week 1')+'</span><button type="button" class="wk1r" onclick="assessToggle()">'+L('حل التقييم','Solve the test')+'</button></div>'+
  '<div class="pvwrap" id="pvWrapA"><div class="pvld">'+L('بيتحمّل…','Loading…')+'</div></div>'+
  '</div>';
 };
