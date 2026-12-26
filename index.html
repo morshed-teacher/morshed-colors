@@ -2794,7 +2794,7 @@ SC.perf=function(){
 function stickRow(){try{var h=document.querySelector('.shead.pvhead'),r=document.querySelector('.wk1');if(!h||!r)return;var t=Math.round(h.getBoundingClientRect().height)+'px';if(r.style.top!==t)r.style.top=t;}catch(e){}}
 function stickRowWatch(){try{var h=document.querySelector('.shead.pvhead');if(!h)return;stickRow();if(window.ResizeObserver){if(!h.__sro){h.__sro=new ResizeObserver(function(){stickRow();});h.__sro.observe(h);}var r=document.querySelector('.wk1');if(r&&!r.__sro){r.__sro=new ResizeObserver(function(){stickRow();});r.__sro.observe(r);}}if(!window.__stickWin){window.__stickWin=1;window.addEventListener('resize',stickRow);window.addEventListener('orientationchange',stickRow);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){stickRow();});}setTimeout(stickRow,300);setTimeout(stickRow,1200);setTimeout(stickRow,2500);}catch(e){}}
 var PV={perf:['perf-w1-p1.jpg','perf-w1-p2.jpg','perf-w1-p3.jpg'],
-        perfSolved:null,
+        perfSolved:['perf-w1-solved-p1.jpg','perf-w1-solved-p2.jpg','perf-w1-solved-p3.jpg'],
         assess:['assess-w1-p1.jpg','assess-w1-p2.jpg'],
         solved:['solved-w1-p1.jpg','solved-w1-p2.jpg']};
 var __pvT=0,__pvX=0,__pvY=0,__pvS=0,__pvM=false,__pvSw=0;
