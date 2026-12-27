@@ -969,7 +969,7 @@ body.term2 .tile{background:radial-gradient(120% 120% at 20% 6%,rgba(255,255,255
 <style>html,body{touch-action:manipulation;-webkit-text-size-adjust:100%}
 
 .ptab{background:#EDEDED;border-color:#DADADA;color:#22A89B}
-.ptab.on{background:linear-gradient(135deg,#0BA9C6 0%,#D8A62E 52%,#C2184A 100%);color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(20,80,90,.25);text-shadow:0 1px 2px rgba(0,0,0,.18)}
+.ptab.on{background:#22A89B;color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(0,135,126,.25)}
 
 .term{background:#EDEDED;border-color:#DADADA;color:#22A89B}
 .term.on{background:#22A89B;color:#fff;border-color:transparent;box-shadow:0 8px 18px rgba(0,135,126,.25)}
@@ -1441,7 +1441,7 @@ var SECS=[
  {k:'packet',n:'ملزمة المرشد',e:'Morshed Booklet',ic:'doc'}];
 var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
 var CURRENT_WEEK={1:3,2:1};
-var S={stage:1,sub:0,grade:2,term:1,day:0,pday:0,ptab:-1,dsel:-1,mimgSrc:'',mimgTitle:'',read:false,mute:false,dim:2,fs:1,vib:true};
+var S={stage:1,sub:0,grade:2,term:1,day:0,pday:0,ptab:0,dsel:-1,mimgSrc:'',mimgTitle:'',read:false,mute:false,dim:2,fs:1,vib:true};
 try{var _mc=JSON.parse(localStorage.getItem('mr_cls')||'[]');if(Array.isArray(_mc)&&_mc.length){S.grade=_mc[0].g;S.sub=_mc[0].s;}}catch(e){}
 function specSubs(){var sp='';try{sp=localStorage.getItem('tspec')||'';}catch(e){}
  if(sp==='اللغة الإنجليزية')return [1];
@@ -3009,10 +3009,8 @@ SC.prep=function(){
  var isDay=(p===0);
  var title=isDay?L('التحضير اليومي','Daily Preparation'):L('التحضير','Preparation');
  var tb='';
- if(!isDay){
-  var nm=ptabNames();
-  for(var k=0;k<3;k++){tb+='<button class="term ptab'+(S.ptab===k?' on':'')+'" data-ptab="'+k+'">'+nm[k]+'</button>';}
- }
+ var nm=ptabNames();
+ for(var k=0;k<3;k++){tb+='<button class="term ptab'+(S.ptab===k?' on':'')+'" data-ptab="'+k+'">'+nm[k]+'</button>';}
  var body='',sub=perfSub();
  if(isDay){
   sub=L('الأسبوع الأول','Week 1');
@@ -3026,18 +3024,12 @@ SC.prep=function(){
     '<div class="prepsoon">'+L('التحضير لسه','Prep is coming')+'</div></div>';
    body+='<div class="prepbigbar"><button class="bigbtn" data-big="prep-w1-p'+(sel+1)+'.jpg" data-rot="0">'+ZOOMI+L('عرض ملء الشاشة','Full screen')+'</button></div>';
   }
+ }else{
+  body='<div class="card" style="flex-direction:column;justify-content:center;text-align:center;gap:8px;min-height:130px;cursor:default"><div class="name" style="justify-content:center">'+L('مفيش نماذج هنا لسه','Nothing here yet')+'</div><div class="meta">'+L('هنضيفها أول ما نجهزها','We will add them as soon as they are ready')+'</div></div>';
  }
  return '<div class="shead pvhead">'+hero(title,sub)+'</div>'+
   '<div class="wrap prepwrap'+(isDay?' prepday':'')+'">'+(tb?'<div class="terms pterms preppterms">'+tb+'</div>':'')+body+wrapClose;
 };
-document.addEventListener('click',function(e){
- var b=e.target&&e.target.closest?e.target.closest('.back'):null;
- if(!b)return;
- if(document.querySelector('.prepday')){
-  e.preventDefault();e.stopPropagation();
-  S.ptab=-1;S.dsel=-1;render();
- }
-},true);
 function fitDayImg(){try{var d=document.querySelector('.prepday .dayimg');if(!d)return;
   var bar=document.querySelector('.prepday .prepbigbar');var bh=bar?Math.round(bar.getBoundingClientRect().height):0;
   var top=d.getBoundingClientRect().top+(window.pageYOffset||0);
