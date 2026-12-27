@@ -3091,6 +3091,21 @@ SC.prep=function(){
   l:[{t:L('تحضير يوم واحد','One day'),f:'prep-day-04-landscape'},
      {t:L('تحضير يوم واحد','One day'),f:'prep-day-05-landscape'},
      {t:L('تحضير يوم واحد','One day'),f:'prep-day-06-landscape'}]};
+ var COVERS=[{t:L('غلاف كلاسيك','Classic cover'),f:'cover-01-classic'},
+             {t:L('غلاف محراب','Arch cover'),f:'cover-02-arch'},
+             {t:L('غلاف فاتح','Light cover'),f:'cover-03-light'},
+             {t:L('غلاف دائري','Circle cover'),f:'cover-04-circle'}];
+ var mkSlide=function(it){
+  return '<div class="mslide">'+
+   '<img class="mimg nomz" src="'+it.f+'.jpg" alt="'+it.t+'" onerror="window.__formImgFail(this)">'+
+   '<div class="mrow">'+
+    '<div class="mhint"><span class="marr">'+I.chevL+I.chevL+'</span><span>'+L('مرر يمينًا ويسارًا للتقليب','Swipe right or left to flip')+'</span></div>'+
+    '<div class="macts">'+
+     '<a class="micon" href="print.html?i='+encodeURIComponent(it.f+'.jpg')+'" target="_blank" rel="noopener" aria-label="'+L('طباعة','Print')+'" title="'+L('طباعة','Print')+'">'+PRINTI+'</a>'+
+     '<a class="micon" href="'+it.f+'.pdf" download aria-label="'+L('تنزيل','Download')+'" title="'+L('تنزيل','Download')+'">'+DLI+'</a>'+
+     '<button class="micon" data-mprev="'+it.f+'.jpg" aria-label="'+L('معاينة','Preview')+'" title="'+L('معاينة','Preview')+'">'+EYEI+'</button>'+
+    '</div></div></div>';
+ };
  var body='',sub=perfSub();
  if(isDay){
   sub=L('الأسبوع الأول','Week 1');
@@ -3110,18 +3125,12 @@ SC.prep=function(){
  }else if(p===1){
   body+='<div class="daylandrow mlinkrow"><a class="mlink" data-mland="1">'+(S.mland?L('نماذج طولية','Portrait forms'):L('نماذج عرضية','Landscape forms'))+'</a></div>';
   var arr=S.mland?PREP_FORMS.l:PREP_FORMS.p,sl='';
-  for(var j=0;j<arr.length;j++){
-   sl+='<div class="mslide">'+
-    '<img class="mimg nomz" src="'+arr[j].f+'.jpg" alt="'+arr[j].t+'" onerror="window.__formImgFail(this)">'+
-    '<div class="mrow">'+
-     '<div class="mhint"><span class="marr">'+I.chevL+I.chevL+'</span><span>'+L('مرر يمينًا ويسارًا للتقليب','Swipe right or left to flip')+'</span></div>'+
-     '<div class="macts">'+
-      '<a class="micon" href="print.html?i='+encodeURIComponent(arr[j].f+'.jpg')+'" target="_blank" rel="noopener" aria-label="'+L('طباعة','Print')+'" title="'+L('طباعة','Print')+'">'+PRINTI+'</a>'+
-      '<a class="micon" href="'+arr[j].f+'.pdf" download aria-label="'+L('تنزيل','Download')+'" title="'+L('تنزيل','Download')+'">'+DLI+'</a>'+
-      '<button class="micon" data-mprev="'+arr[j].f+'.jpg" aria-label="'+L('معاينة','Preview')+'" title="'+L('معاينة','Preview')+'">'+EYEI+'</button>'+
-     '</div></div></div>';
-  }
+  for(var j=0;j<arr.length;j++){sl+=mkSlide(arr[j]);}
   body+='<div class="mstrip">'+sl+'</div>';
+ }else if(p===2){
+  var csl='';
+  for(var c=0;c<COVERS.length;c++){csl+=mkSlide(COVERS[c]);}
+  body+='<div class="mstrip">'+csl+'</div>';
  }else{
   body='<div class="card" style="flex-direction:column;justify-content:center;text-align:center;gap:8px;min-height:130px;cursor:default"><div class="name" style="justify-content:center">'+L('مفيش نماذج هنا لسه','Nothing here yet')+'</div><div class="meta">'+L('هنضيفها أول ما نجهزها','We will add them as soon as they are ready')+'</div></div>';
  }

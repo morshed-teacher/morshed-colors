@@ -1,6 +1,6 @@
 /* مرشد المعلم — service worker
    يخزّن التطبيق على التليفون أول مرة يفتح بالنت، وبعد كده يفتح أوفلاين. */
-var CACHE = 'morshed-colors-v62';
+var CACHE = 'morshed-colors-v63';
 var ASSETS = [
   './',
   './index.html',
@@ -25,6 +25,10 @@ var ASSETS = [
   './icons/app-icon-512.png',
   './icons/app-icon-maskable-192.png',
   './icons/app-icon-maskable-512.png',
+  './cover-01-classic.pdf','./cover-01-classic.jpg',
+  './cover-02-arch.pdf','./cover-02-arch.jpg',
+  './cover-03-light.pdf','./cover-03-light.jpg',
+  './cover-04-circle.pdf','./cover-04-circle.jpg',
   './prep-day-01-portrait.pdf','./prep-day-01-portrait.jpg',
   './prep-day-02-portrait.pdf','./prep-day-02-portrait.jpg',
   './prep-day-03-portrait.pdf','./prep-day-03-portrait.jpg',
