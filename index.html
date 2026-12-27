@@ -1220,7 +1220,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 .prepday .dayimg{margin-top:56px}
 .prepsoon{display:none;align-items:center;justify-content:center;padding:60px 16px;color:#9AA7AB;font-weight:700;font-size:13.5px;text-align:center;letter-spacing:.2px}
 .daygrid{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:2px 12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
-.daycell{flex:0 0 auto;height:34px;display:flex;align-items:center;justify-content:center;background:#EDFAF9;border:1px solid #E6F5F3;border-radius:12px;font-weight:800;font-size:12px;line-height:1;color:#22A89B;text-align:center;padding:0 7px;white-space:nowrap}
+.daycell{flex:1 1 0;min-width:0;height:34px;display:flex;align-items:center;justify-content:center;background:#EDFAF9;border:1px solid #E6F5F3;border-radius:12px;font-weight:800;font-size:12px;line-height:1;color:#22A89B;text-align:center;padding:0 7px;white-space:nowrap}
 .daycell.daynow{color:#E5484D;border-color:#FBE6E7;background:#FEF3F4}
 .clubview .pmk-edit{display:block;margin:12px auto 0;border:1.5px solid #22A89B;background:#fff;color:#22A89B;border-radius:12px;font-family:inherit;font-weight:800;font-size:13px;padding:10px 26px;cursor:pointer}
 .clubview .clbar{gap:2px;margin:0 10px 12px;border-radius:24px;border:0;padding:9px 6px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(135deg,#E3F7FC 0%,#E3FBF9 100%);box-shadow:0 10px 26px rgba(0,90,84,.14)}
@@ -3070,7 +3070,7 @@ SC.prep=function(){
    }else{
     body+='<div class="prepimgs dayimg" style="height:'+Math.max(220,((window.innerHeight||800)-204))+'px"><img src="prep-w1-p'+(sel+1)+'.jpg" alt="" onerror="window.__prepImgFail(this)">'+
      '<div class="prepsoon">'+L('التحضير لسه','Prep is coming')+'</div></div>';
-    body+='<div class="prepbigbar"><button class="bigbtn" data-big="prep-w1-p'+(sel+1)+'.jpg" data-rot="0">'+ZOOMI+L('عرض ملء الشاشة','Full screen')+'</button></div>';
+    body+='<div class="prepbigbar"><button class="bigbtn" data-big="prep-w1-p'+(sel+1)+'.jpg" data-rot="0">'+ZOOMI+L('ملء الشاشة','Full screen')+'</button></div>';
    }
   }
  }else{
@@ -3148,8 +3148,7 @@ SC.rland=function(){
  var ch='';
  for(var i=0;i<5;i++){ch+='<button class="zlday'+(i===d?' on':'')+'" data-lday="'+i+'">'+DAYS[i]+'</button>';}
  return '<div class="rotwrap"><div class="rotin">'+
-  '<div class="zoomtop"><button class="zclose" data-back aria-label="إغلاق">✕</button><a class="rotturn" data-toland="1">'+L('تحضير طولي','Portrait prep')+'</a></div>'+
-  '<div class="zlandbar">'+ch+'</div>'+
+  '<div class="zoomtop"><button class="zclose" data-back aria-label="إغلاق">✕</button></div>'+
   '<div class="rotimg"><img src="prep-w1-l'+(d+1)+'.jpg" alt=""></div>'+
  '</div></div>';
 };
