@@ -1170,6 +1170,8 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 .preppterms{position:sticky;top:112px;z-index:5;background:#fff;margin-top:6px;margin-bottom:2px;padding-top:2px;padding-bottom:6px}
 .prepwrap{padding-top:6px}
 .prepimgs img{display:block;width:100%;height:auto;margin:0;background:#fff}
+.daygrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:6px 16px 0}
+.daycell{aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;background:#F2FBFA;border:1px solid #DFF0EE;border-radius:16px;font-weight:800;font-size:14px;color:#0E2E36;text-align:center;padding:4px}
 .clubview .pmk-edit{display:block;margin:12px auto 0;border:1.5px solid #22A89B;background:#fff;color:#22A89B;border-radius:12px;font-family:inherit;font-weight:800;font-size:13px;padding:10px 26px;cursor:pointer}
 .clubview .clbar{gap:2px;margin:0 10px 12px;border-radius:24px;border:0;padding:9px 6px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(135deg,#E3F7FC 0%,#E3FBF9 100%);box-shadow:0 10px 26px rgba(0,90,84,.14)}
 .clubview .clbar .clnb{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;background:transparent;border:0;font-family:inherit;font-weight:800;font-size:10px;line-height:1.1;cursor:pointer;padding:2px 0;color:#8B8B9A}
@@ -3003,14 +3005,15 @@ SC.prep=function(){
   var nm=ptabNames();
   for(var k=0;k<3;k++){tb+='<button class="term ptab'+(S.ptab===k?' on':'')+'" data-ptab="'+k+'">'+nm[k]+'</button>';}
  }
- var body='';
+ var body='',sub=perfSub();
  if(isDay){
-  var CAL='<span class="wcal"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="28" height="25" rx="4"/><path d="M6 16h28"/><path d="M14 5v6"/><path d="M26 5v6"/></svg></span>';
-  for(var i=0;i<5;i++){
-   body+=card({t:DAYS[i],s:'',icon:CAL,attrs:' data-day="'+i+'"'});
-  }
+  sub=L('اللغة العربية','Arabic');
+  var cw=1;
+  var cells='';
+  for(var i=0;i<5;i++){cells+='<div class="daycell">'+DAYS[i]+'</div>';}
+  body=sec(L('تحضير الأسبوع '+WEEKN[cw],'Week '+cw+' Preparation'),'')+'<div class="daygrid">'+cells+'</div>';
  }
- return '<div class="shead pvhead">'+hero(title,perfSub())+'</div>'+
+ return '<div class="shead pvhead">'+hero(title,sub)+'</div>'+
   '<div class="wrap prepwrap'+(isDay?' prepday':'')+'">'+(tb?'<div class="terms pterms preppterms">'+tb+'</div>':'')+body+wrapClose;
 };
 document.addEventListener('click',function(e){
