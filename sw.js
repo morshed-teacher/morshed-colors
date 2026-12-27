@@ -1,6 +1,6 @@
 /* مرشد المعلم — service worker
    يخزّن التطبيق على التليفون أول مرة يفتح بالنت، وبعد كده يفتح أوفلاين. */
-var CACHE = 'morshed-colors-v65';
+var CACHE = 'morshed-colors-v66';
 var ASSETS = [
   './',
   './index.html',

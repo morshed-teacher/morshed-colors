@@ -1229,13 +1229,14 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 .mbtn{flex:1 1 0;height:44px;border-radius:12px;border:1px solid #22A89B;background:#22A89B;color:#fff;font-family:inherit;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .mbtn.ghost{background:#fff;color:#22A89B}
 .mrow{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:2px 2px 0;width:100%;box-sizing:border-box;overflow:hidden}
+.mrow.mrowfix{margin:0 12px;padding-top:4px}
 .mrow .mhint{display:flex;align-items:center;gap:4px;color:#9AA7AB;font-size:9.5px;font-weight:600;min-width:0;flex:1 1 auto;white-space:nowrap;overflow:hidden}
 .mrow .mhint>span:first-child{overflow:hidden;text-overflow:ellipsis;min-width:0}
 .mrow .mhint .marr{display:inline-flex;align-items:center;gap:0;flex:0 0 auto;margin-inline-end:2px}
 .mrow .mhint .marr svg+svg{margin-inline-start:-4px}
 .mrow .mhint svg{width:11px;height:11px;flex:0 0 auto;opacity:.75}
 .macts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-.micon{width:36px;height:36px;border-radius:12px;border:0;background:#E8FBF9;color:#7A8683;display:grid;place-items:center;text-decoration:none;cursor:pointer;padding:0;font-family:inherit}
+.micon{width:36px;height:36px;border-radius:12px;border:0;background:#E8FBF9;color:#8C9793;display:grid;place-items:center;text-decoration:none;cursor:pointer;padding:0;font-family:inherit}
 .micon svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .mprevwrap{position:fixed;inset:0;background:#fff;z-index:9999;display:flex;flex-direction:column;overflow:hidden}
 .mprevwrap .zoomtop{background:linear-gradient(140deg,#3BD0C1 0%,#22A89B 45%,#1B7068 100%)}
@@ -3101,15 +3102,18 @@ SC.prep=function(){
              {t:L('غلاف نجمة ثمانية','Eight-point star cover'),f:'ar-4-medallion'},
              {t:L('غلاف العلوم','Science cover'),f:'sc-1-flask'}];
  var mkSlide=function(it){
-  return '<div class="mslide">'+
+  return '<div class="mslide" data-f="'+it.f+'">'+
    '<img class="mimg nomz" src="'+it.f+'.jpg" alt="'+it.t+'" onerror="window.__formImgFail(this)">'+
-   '<div class="mrow">'+
-    '<div class="mhint"><span class="marr">'+I.chevL+I.chevL+'</span><span>'+L('مرر يمينًا ويسارًا للتقليب','Swipe right or left to flip')+'</span></div>'+
-    '<div class="macts">'+
-     '<button class="micon" data-mprev="'+it.f+'.jpg" aria-label="'+L('معاينة','Preview')+'" title="'+L('معاينة','Preview')+'">'+EYEI+'</button>'+
-     '<a class="micon" href="'+it.f+'.pdf" download aria-label="'+L('تنزيل','Download')+'" title="'+L('تنزيل','Download')+'">'+DLI+'</a>'+
-     '<a class="micon" href="print.html?i='+encodeURIComponent(it.f+'.jpg')+'" target="_blank" rel="noopener" aria-label="'+L('طباعة','Print')+'" title="'+L('طباعة','Print')+'">'+PRINTI+'</a>'+
-    '</div></div></div>';
+  '</div>';
+ };
+ var mkRow=function(it){
+  return '<div class="mrow mrowfix" id="mfixrow" data-cur="'+it.f+'">'+
+   '<div class="mhint"><span class="marr">'+I.chevL+I.chevL+'</span><span>'+L('مرر يمينًا ويسارًا للتقليب','Swipe right or left to flip')+'</span></div>'+
+   '<div class="macts">'+
+    '<button class="micon" data-mprev="'+it.f+'.jpg" aria-label="'+L('معاينة','Preview')+'" title="'+L('معاينة','Preview')+'">'+EYEI+'</button>'+
+    '<a class="micon" data-mdl="1" href="'+it.f+'.pdf" download aria-label="'+L('تنزيل','Download')+'" title="'+L('تنزيل','Download')+'">'+DLI+'</a>'+
+    '<a class="micon" data-mpr="1" href="print.html?i='+encodeURIComponent(it.f+'.jpg')+'" target="_blank" rel="noopener" aria-label="'+L('طباعة','Print')+'" title="'+L('طباعة','Print')+'">'+PRINTI+'</a>'+
+   '</div></div>';
  };
  var body='',sub=perfSub();
  if(isDay){
@@ -3131,11 +3135,11 @@ SC.prep=function(){
   body+='<div class="daylandrow mlinkrow"><a class="mlink" data-mland="1">'+(S.mland?L('نماذج طولية','Portrait forms'):L('نماذج عرضية','Landscape forms'))+'</a></div>';
   var arr=S.mland?PREP_FORMS.l:PREP_FORMS.p,sl='';
   for(var j=0;j<arr.length;j++){sl+=mkSlide(arr[j]);}
-  body+='<div class="mstrip">'+sl+'</div>';
+  body+='<div class="mstrip">'+sl+'</div>'+mkRow(arr[0]);
  }else if(p===2){
   var csl='';
   for(var c=0;c<COVERS.length;c++){csl+=mkSlide(COVERS[c]);}
-  body+='<div class="mstrip">'+csl+'</div>';
+  body+='<div class="mstrip">'+csl+'</div>'+mkRow(COVERS[0]);
  }else{
   body='<div class="card" style="flex-direction:column;justify-content:center;text-align:center;gap:8px;min-height:130px;cursor:default"><div class="name" style="justify-content:center">'+L('مفيش نماذج هنا لسه','Nothing here yet')+'</div><div class="meta">'+L('هنضيفها أول ما نجهزها','We will add them as soon as they are ready')+'</div></div>';
  }
@@ -3314,6 +3318,14 @@ window.__markSlides=function(){
   var mid=st.scrollLeft+st.clientWidth/2,bi=0,bd=1e9,i,d;
   for(i=0;i<sl.length;i++){d=Math.abs(sl[i].offsetLeft+sl[i].offsetWidth/2-mid);if(d<bd){bd=d;bi=i;}}
   for(i=0;i<sl.length;i++)sl[i].classList.toggle('moff',i!==bi);
+  var fx=document.getElementById('mfixrow'),f=sl[bi].getAttribute('data-f');
+  if(fx&&f&&fx.getAttribute('data-cur')!==f){
+   fx.setAttribute('data-cur',f);
+   var pv=fx.querySelector('[data-mprev]'),dl=fx.querySelector('[data-mdl]'),pr=fx.querySelector('[data-mpr]');
+   if(pv)pv.setAttribute('data-mprev',f+'.jpg');
+   if(dl)dl.setAttribute('href',f+'.pdf');
+   if(pr)pr.setAttribute('href','print.html?i='+encodeURIComponent(f+'.jpg'));
+  }
  }catch(e){}
 };
 document.addEventListener('scroll',function(e){var t=e.target;if(t&&t.classList&&t.classList.contains('mstrip'))window.__markSlides();},true);
