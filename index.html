@@ -1167,10 +1167,7 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 .phead.prephead .pterms .ptab{flex:1 1 0;min-width:0;min-height:44px;font-size:10.5px;line-height:1.25;padding:6px 4px;border-radius:14px}
 .preppterms{margin:14px 16px 4px;flex-wrap:nowrap;gap:6px}
 .preppterms .ptab{flex:1 1 0;min-width:0;min-height:44px;font-size:10.5px;line-height:1.25;padding:6px 4px;border-radius:14px}
-.preppterms .ptab{touch-action:none;will-change:transform}
-.preppterms .ptab.dragtab{z-index:1;position:relative}
-.preppterms .ptab.lift{box-shadow:0 10px 22px rgba(10,80,75,.26);cursor:grabbing}
-.preppterms{margin-bottom:2px}
+.preppterms{position:sticky;top:112px;z-index:5;background:#fff;margin-bottom:2px;padding-top:2px;padding-bottom:6px}
 .prepimgs img{display:block;width:100%;height:auto;margin:0;background:#fff}
 .clubview .pmk-edit{display:block;margin:12px auto 0;border:1.5px solid #22A89B;background:#fff;color:#22A89B;border-radius:12px;font-family:inherit;font-weight:800;font-size:13px;padding:10px 26px;cursor:pointer}
 .clubview .clbar{gap:2px;margin:0 10px 12px;border-radius:24px;border:0;padding:9px 6px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(135deg,#E3F7FC 0%,#E3FBF9 100%);box-shadow:0 10px 26px rgba(0,90,84,.14)}
@@ -2996,71 +2993,6 @@ var PREP_COVERS=[
  {t:'غلاف التحضير — ذهبي رملي',e:'Cover — Sandy gold',img:'prep/models/c-gold.jpg'},
  {t:'غلاف التحضير — ليلكي',e:'Cover — Lilac',img:'prep/models/c-lilac.jpg'}];
 var ptabNames=function(){return [L('التحضير اليومي','Daily Preparation'),L('نماذج لكشكول التحضير للطباعة','Prep Notebook Templates'),L('نماذج لغلاف التحضير للطباعة','Prep Cover Templates')];};
-/* سحب التبويب لفوق عشان يتفتح */
-(function(){
- var tab=null,sy=0,dy=0,startTop=0,hb=0,active=false;
- var __tabBlock=0,__tabSelf=0;
- document.addEventListener('pointerdown',function(e){
-  var t=e.target&&e.target.closest?e.target.closest('.preppterms .ptab'):null;
-  if(!t)return;
-  if(e.pointerType==='mouse'&&e.button!==0)return;
-  tab=t;sy=e.clientY;dy=0;active=true;
-  startTop=t.getBoundingClientRect().top;
-  var h=document.querySelector('.shead.pvhead');hb=h?h.getBoundingClientRect().bottom:0;
-  t.style.transition='none';t.style.zIndex='30';
-  t.classList.add('dragtab');
- },true);
- function openNow(){
-  if(!tab)return;
-  var t=tab;tab=null;active=false;
-  t.style.transform='';t.style.zIndex='';t.style.transition='';
-  t.classList.remove('lift','dragtab');
-  __tabBlock=Date.now();__tabSelf=1;
-  try{t.click();}catch(e){}
-  __tabSelf=0;
- }
- document.addEventListener('pointermove',function(e){
-  if(!active||!tab)return;
-  dy=e.clientY-sy;
-  if(dy>0)dy=dy*0.25;
-  var hit=(startTop+dy)<=hb-8;
-  var limit=-(startTop-hb+34);
-  if(dy<limit)dy=limit;
-  tab.style.transform='translateY('+dy+'px)';
-  if(Math.abs(dy)>6)tab.classList.add('lift');
-  if(hit)openNow();
- },true);
- function end(){
-  if(!active||!tab)return;
-  active=false;
-  var t=tab;tab=null;
-  var dist=Math.abs(dy);
-  var reach=(startTop+dy)-hb;
-  var open=(dist<8||reach<=10);
-  if(dist>=8){__tabBlock=Date.now();}
-  t.style.transition='transform .22s cubic-bezier(.2,.8,.2,1)';
-  t.classList.remove('lift');
-  if(open){
-   t.style.transform='translateY('+Math.max(0,hb-startTop)+'px)';
-   setTimeout(function(){
-    __tabSelf=1;
-    try{t.click();}catch(e){}
-    __tabSelf=0;
-    t.style.transform='';t.style.zIndex='';t.style.transition='';t.classList.remove('dragtab');
-   },190);
-  } else {
-   t.style.transform='translateY(0)';
-   setTimeout(function(){t.style.zIndex='';t.style.transition='';t.classList.remove('dragtab');},260);
-  }
- }
- document.addEventListener('click',function(e){
-  if(!__tabBlock||Date.now()-__tabBlock>450||__tabSelf)return;
-  var t=e.target&&e.target.closest?e.target.closest('.ptab'):null;
-  if(t){e.stopPropagation();e.preventDefault();}
- },true);
- document.addEventListener('pointerup',end,true);
- document.addEventListener('pointercancel',end,true);
-})();
 SC.prep=function(){
  var nm=ptabNames(),tb='';
  for(var k=0;k<3;k++){tb+='<button class="term ptab'+(S.ptab===k?' on':'')+'" data-ptab="'+k+'">'+nm[k]+'</button>';}
