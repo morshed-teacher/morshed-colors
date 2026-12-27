@@ -934,12 +934,20 @@ body.term2 .tile{background:radial-gradient(120% 120% at 20% 6%,rgba(255,255,255
 .bigbtn{display:flex;align-items:center;justify-content:center;gap:7px;background:#22A89B;color:#fff;border:0;border-radius:9999px;padding:6px 14px;font-size:11px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 8px 18px rgba(0,135,126,.22)}
 .bigbtn svg{width:13px;height:13px}
 .zoomwrap{position:fixed;inset:0;background:linear-gradient(140deg,#3BD0C1 0%,#22A89B 45%,#1B7068 100%);z-index:9999;display:flex;flex-direction:column;overflow:hidden}
-.zoomtop{flex:0 0 auto;height:58px;display:flex;align-items:center;padding:0 14px;padding-top:env(safe-area-inset-top);box-sizing:content-box}
+.zoomtop{flex:0 0 auto;height:58px;display:flex;align-items:center;justify-content:flex-end;padding:0 14px;padding-top:env(safe-area-inset-top);box-sizing:content-box}
 .zoomtop .zclose{position:static;flex:0 0 auto}
 .zoomimg{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;touch-action:pan-x pan-y}
 .zoomimg img{display:block;width:100%;max-width:none}
 .zoomwrap.rot{overflow:hidden}
 .zoomwrap.rot img{width:100vh;height:100vw;max-width:none;max-height:none;object-fit:contain;transform:rotate(90deg)}
+.rotwrap{position:fixed;inset:0;z-index:9999;background:#fff;overflow:hidden}
+.rotin{position:absolute;top:0;left:0;width:100vh;height:100vw;transform-origin:0 0;transform:rotate(90deg) translateY(-100%);display:flex;flex-direction:column;background:#fff}
+.rotin .zoomtop{background:linear-gradient(140deg,#3BD0C1 0%,#22A89B 45%,#1B7068 100%);flex:0 0 auto}
+.rotin .rotturn{margin-inline-start:auto;margin-inline-end:14px;color:#fff;font-size:13px;font-weight:600;line-height:1;text-decoration:none;border-bottom:1.5px solid #fff;padding:0 0 2px;cursor:pointer}
+.rotin .zlandbar{padding:6px 12px;border-top:0;border-bottom:1px solid #EEF2F8;background:#fff}
+.rotin .zlandbar .zlday{height:34px;font-size:12.5px;border-radius:10px}
+.rotimg{flex:1 1 auto;overflow:auto;-webkit-overflow-scrolling:touch;background:#fff;touch-action:pan-x pan-y}
+.rotimg img{display:block;width:100%;height:auto;max-width:none}
 .zlandbar{flex:0 0 auto;display:flex;gap:6px;justify-content:space-between;align-items:center;background:#fff;padding:10px 12px;padding-bottom:calc(10px + env(safe-area-inset-bottom));border-top:1px solid #EEF2F8}
 .zlandbar .zlday{flex:1 1 0;min-width:0;height:38px;border-radius:12px;border:1px solid #E6F5F3;background:#EDFAF9;color:#22A89B;font-weight:800;font-size:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0 4px;font-family:inherit;-webkit-tap-highlight-color:transparent}
 .zlandbar .zlday.on{background:#22A89B;border-color:transparent;color:#fff;box-shadow:0 6px 14px rgba(0,135,126,.25)}
@@ -3053,11 +3061,11 @@ SC.prep=function(){
   var cells='';
   for(var i=0;i<5;i++){cells+='<div class="daycell'+(i===sel?' daynow':'')+'" data-di="'+i+'">'+DAYS[i]+'</div>';}
   body='<div class="daygrid">'+cells+'</div>';
-  body+='<div class="daylandrow"><a class="dayland" data-land="1">'+L('تحضير عرضي','Landscape prep')+'</a></div>';
+  body+='<div class="daylandrow"><a class="dayland" data-rotland="1">'+L('تحضير عرضي','Landscape prep')+'</a></div>';
   if(sel>=0){
    body+='<div class="prepimgs dayimg" style="height:'+Math.max(220,((window.innerHeight||800)-204))+'px"><img src="prep-w1-p'+(sel+1)+'.jpg" alt="" onerror="window.__prepImgFail(this)">'+
     '<div class="prepsoon">'+L('التحضير لسه','Prep is coming')+'</div></div>';
-   body+='<div class="prepbigbar"><button class="bigbtn" data-big="prep-w1-p'+(sel+1)+'.jpg" data-rot="0">'+ZOOMI+L('عرض ملء الشاشة','Full screen')+'</button></div>';
+   body+='<div class="prepbigbar"><button class="bigbtn" data-rotland="1">'+ROTI+L('تدوير الشاشة','Rotate screen')+'</button></div>';
   }
  }else{
   body='<div class="card" style="flex-direction:column;justify-content:center;text-align:center;gap:8px;min-height:130px;cursor:default"><div class="name" style="justify-content:center">'+L('مفيش نماذج هنا لسه','Nothing here yet')+'</div><div class="meta">'+L('هنضيفها أول ما نجهزها','We will add them as soon as they are ready')+'</div></div>';
@@ -3070,6 +3078,17 @@ function fitDayImg(){try{var d=document.querySelector('.prepday .dayimg');if(!d)
   var top=d.getBoundingClientRect().top+(window.pageYOffset||0);
   d.style.height=Math.max(180,Math.round((window.innerHeight||800)-top-bh))+'px';}catch(e){}}
 window.addEventListener('resize',fitDayImg);window.addEventListener('orientationchange',fitDayImg);
+document.addEventListener('click',function(e){
+ var im=e.target&&e.target.closest?e.target.closest('.prepday .dayimg'):null;
+ if(!im)return;
+ if(!document.querySelector('.prepday'))return;
+ if(e.target&&e.target.closest&&e.target.closest('.bigbtn'))return;
+ e.preventDefault();e.stopPropagation();
+ var s=document.querySelector('.prepday .dayimg img');
+ if(!s)return;
+ S.landNav=0;S.bigRot=false;S.bigSrc=s.getAttribute('src')||'';go('zoom');
+ setTimeout(function(){var m=document.querySelector('.zoomwrap img');if(m)window.__zoomFit(m);},40);
+},true);
 window.__prepImgFail=function(img){try{img.style.display='none';var f=img.parentNode.querySelector('.prepsoon');if(f)f.style.display='flex';}catch(e){}};
 document.addEventListener('click',function(e){
  var c=e.target&&e.target.closest?e.target.closest('.daycell'):null;
@@ -3083,10 +3102,13 @@ window.__zoomFit=function(im){try{
  var nw=im.naturalWidth||800,nh=im.naturalHeight||1132;
  var base=sc.clientWidth||390;
  var h=sc.clientHeight||((window.innerHeight||800)-58);
- var W=Math.min(base,Math.round(h*nw/nh));
+ var land=!!document.querySelector('.zlandbar');
+ var W=land?Math.min(base,Math.round(h*nw/nh)):Math.round(h*nw/nh);
  if(!W||W<1)W=base;
  im.__base=base;
  im.style.width=W+'px';
+ /* الطولي: الصورة تملأ الشاشة كلها بأكبر حجم مقروء (أعرض من الشاشة = سحب أفقي). العرضي: الصفحة كاملة */
+ try{var ih=Math.round(W*nh/nw);im.style.marginTop=(land?Math.max(0,Math.round((h-ih)/2)):0)+'px';}catch(e){}
 }catch(e){}};
 (function(){
  var zs=1,pinch=null,moved=false,t0=null;
@@ -3124,7 +3146,18 @@ window.__zoomFit=function(im){try{
   }
  },{passive:true});
 })();
+var ROTI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3.2-6.9"/><path d="M21 3.5v5.5h-5.5"/></svg>';
 var ZOOMI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H4.5A1.5 1.5 0 0 0 3 4.5V9"/><path d="M15 3h4.5A1.5 1.5 0 0 1 21 4.5V9"/><path d="M21 15v4.5a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M9 21H4.5A1.5 1.5 0 0 1 3 19.5V15"/></svg>';
+SC.rland=function(){
+ var d=(S.landDay>=0&&S.landDay<=4)?S.landDay:0;
+ var ch='';
+ for(var i=0;i<5;i++){ch+='<button class="zlday'+(i===d?' on':'')+'" data-lday="'+i+'">'+DAYS[i]+'</button>';}
+ return '<div class="rotwrap"><div class="rotin">'+
+  '<div class="zoomtop"><button class="zclose" data-back aria-label="إغلاق">✕</button><a class="rotturn" data-toland="1">'+L('تحضير طولي','Portrait prep')+'</a></div>'+
+  '<div class="zlandbar">'+ch+'</div>'+
+  '<div class="rotimg"><img src="prep-w1-l'+(d+1)+'.jpg" alt=""></div>'+
+ '</div></div>';
+};
 SC.zoom=function(){
  var src=S.bigSrc||'';
  var nav='';
@@ -3361,7 +3394,7 @@ view.addEventListener('change',function(ev){
 view.addEventListener('click',function(ev){
  var el=ev.target;
  if(S.vib!==false){try{if(navigator.vibrate)navigator.vibrate(28);}catch(e){}}
- while(el&&el!==view&&!(el.dataset&&(el.dataset.back!==undefined||el.dataset.go||el.dataset.term||el.dataset.day||el.dataset.file!==undefined||el.dataset.ph||el.dataset.pdf||el.dataset.page||el.dataset.set||el.dataset.dim||el.dataset.ptab!==undefined||el.dataset.mimg!==undefined||el.dataset.empty!==undefined||el.dataset.pw!==undefined||el.dataset.pd!==undefined||el.dataset.orient!==undefined||el.dataset.big!==undefined||el.dataset.land!==undefined||el.dataset.lday!==undefined||el.dataset.fs!==undefined||el.dataset.clubpost!==undefined||el.dataset.like!==undefined||el.dataset.ccomment!==undefined||el.dataset.creply!==undefined||el.dataset.csend!==undefined||el.dataset.cdel!==undefined||el.dataset.clubimg!==undefined||el.dataset.clubimgx!==undefined||el.dataset.ctab!==undefined||el.dataset.ctype!==undefined||el.dataset.clubnav!==undefined||el.dataset.csopen!==undefined||el.dataset.cview!==undefined||el.dataset.cviewclose!==undefined||el.dataset.cqclose!==undefined||el.dataset.csclose!==undefined||el.dataset.cspost!==undefined||el.dataset.ctag!==undefined||el.dataset.csort!==undefined||el.dataset.cstory!==undefined||el.dataset.cstoryx!==undefined||el.dataset.cpick!==undefined||el.dataset.creact!==undefined||el.dataset.csave!==undefined||el.dataset.cshare!==undefined||el.dataset.cviewclose!==undefined||el.dataset.cnamesave!==undefined||el.dataset.mytoggle!==undefined||el.dataset.myphoto!==undefined||el.dataset.myphx!==undefined||el.dataset.myview!==undefined||el.dataset.certprev!==undefined||el.dataset.p2more!==undefined||el.dataset.cprof!==undefined||el.dataset.cprofx!==undefined||el.dataset.cdm!==undefined||el.dataset.cdmsend!==undefined||el.dataset.cdmrec!==undefined||el.dataset.cdmimg!==undefined||el.dataset.cdmdoc!==undefined||el.dataset.stp!==undefined||el.dataset.cmcopy!==undefined||el.dataset.cmedit!==undefined||el.dataset.cmdel!==undefined||el.dataset.cmore!==undefined||el.dataset.cedit!==undefined||el.dataset.ccopy!==undefined)))el=el.parentElement;
+ while(el&&el!==view&&!(el.dataset&&(el.dataset.back!==undefined||el.dataset.go||el.dataset.term||el.dataset.day||el.dataset.file!==undefined||el.dataset.ph||el.dataset.pdf||el.dataset.page||el.dataset.set||el.dataset.dim||el.dataset.ptab!==undefined||el.dataset.mimg!==undefined||el.dataset.empty!==undefined||el.dataset.pw!==undefined||el.dataset.pd!==undefined||el.dataset.orient!==undefined||el.dataset.big!==undefined||el.dataset.land!==undefined||el.dataset.rotland!==undefined||el.dataset.toland!==undefined||el.dataset.lday!==undefined||el.dataset.fs!==undefined||el.dataset.clubpost!==undefined||el.dataset.like!==undefined||el.dataset.ccomment!==undefined||el.dataset.creply!==undefined||el.dataset.csend!==undefined||el.dataset.cdel!==undefined||el.dataset.clubimg!==undefined||el.dataset.clubimgx!==undefined||el.dataset.ctab!==undefined||el.dataset.ctype!==undefined||el.dataset.clubnav!==undefined||el.dataset.csopen!==undefined||el.dataset.cview!==undefined||el.dataset.cviewclose!==undefined||el.dataset.cqclose!==undefined||el.dataset.csclose!==undefined||el.dataset.cspost!==undefined||el.dataset.ctag!==undefined||el.dataset.csort!==undefined||el.dataset.cstory!==undefined||el.dataset.cstoryx!==undefined||el.dataset.cpick!==undefined||el.dataset.creact!==undefined||el.dataset.csave!==undefined||el.dataset.cshare!==undefined||el.dataset.cviewclose!==undefined||el.dataset.cnamesave!==undefined||el.dataset.mytoggle!==undefined||el.dataset.myphoto!==undefined||el.dataset.myphx!==undefined||el.dataset.myview!==undefined||el.dataset.certprev!==undefined||el.dataset.p2more!==undefined||el.dataset.cprof!==undefined||el.dataset.cprofx!==undefined||el.dataset.cdm!==undefined||el.dataset.cdmsend!==undefined||el.dataset.cdmrec!==undefined||el.dataset.cdmimg!==undefined||el.dataset.cdmdoc!==undefined||el.dataset.stp!==undefined||el.dataset.cmcopy!==undefined||el.dataset.cmedit!==undefined||el.dataset.cmdel!==undefined||el.dataset.cmore!==undefined||el.dataset.cedit!==undefined||el.dataset.ccopy!==undefined)))el=el.parentElement;
  if(!el||el===view)return;
  var d=el.dataset;
  if(d.back!==undefined){tickBack();back();return;}
@@ -3437,8 +3470,9 @@ view.addEventListener('click',function(ev){
   tick();render();return;}
  if(d.copy){try{navigator.clipboard.writeText(d.copy);toast('اتنسخ اللينك');}catch(e){toast(d.copy);}return;}
  if(d.big){tick();S.landNav=0;S.bigSrc=d.big;S.bigRot=d.rot==='1';go('zoom');setTimeout(function(){var im=document.querySelector('.zoomwrap img');if(im)window.__zoomFit(im);},40);return;}
- if(d.land){tick();var ld=(S.dsel>=0&&S.dsel<=4)?S.dsel:0;S.landNav=1;S.landDay=ld;S.bigRot=false;S.bigSrc='prep-w1-l'+(ld+1)+'.jpg';go('zoom');setTimeout(function(){var im=document.querySelector('.zoomwrap img');if(im)window.__zoomFit(im);},40);return;}
- if(d.lday!==undefined){tick();var lk=+d.lday;S.landDay=lk;S.bigSrc='prep-w1-l'+(lk+1)+'.jpg';render();setTimeout(function(){var im=document.querySelector('.zoomwrap img');if(im)window.__zoomFit(im);},40);return;}
+ if(d.toland!==undefined){tick();var cb=document.querySelector('.rotwrap .zclose');if(cb){cb.click();}else{try{window.__back&&window.__back();}catch(e){}}return;}
+ if(d.rotland!==undefined){tick();var ld2=(S.dsel>=0&&S.dsel<=4)?S.dsel:0;S.landNav=0;S.landDay=ld2;go('rland');return;}
+ if(d.lday!==undefined){tick();S.landDay=+d.lday;render();return;}
  if(d.pd!==undefined){tick();S.pday=+d.pd;S.day=+d.pd;go('prepday');return;}
  if(d.day){tick();S.day=+d.day;render();return;}
  if(d.ph){ev.preventDefault();toast('هيتم ربط «'+d.ph+'» في النسخة النهائية');return;}
