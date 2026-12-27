@@ -5,7 +5,7 @@
   "description": "توزيعة المنهج، كتب الوزارة، التحضير اليومي، الأداءات اليومية، التقييم الأسبوعي، وملزمة المرشد.",
   "lang": "ar",
   "dir": "rtl",
-  "start_url": "./",
+  "start_url": "./index.html?guest=1",
   "scope": "./",
   "display": "standalone",
   "display_override": [

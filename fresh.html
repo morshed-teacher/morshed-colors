@@ -37,6 +37,18 @@
   if(!hasGuest)keep.push('guest=1');
   var target='./index.html?v='+Date.now()+(keep.length?('&'+keep.join('&')):'');
 
+  /* بيانات المعلم محفوظة في مكانها — بناخد نسخة احتياطية منها قبل أي تحديث */
+  try{
+    var FIX=['tname','tname2','tgender','tspec','tphoto','mr_cls','mr_sub','mr_prof','mr_set','applang','appv'];
+    var o={},i,k,v;
+    for(i=0;i<FIX.length;i++){k=FIX[i];v=localStorage.getItem(k);if(v!==null)o[k]=v;}
+    if(o.tname){localStorage.setItem('mr_prof_bak_v1',JSON.stringify({v:o,ts:Date.now()}));}
+    else{
+      var b=null;try{b=JSON.parse(localStorage.getItem('mr_prof_bak_v1')||'null');}catch(e){}
+      if(b&&b.v&&b.v.tname){for(k in b.v){try{localStorage.setItem(k,b.v[k]);}catch(e){}}}
+    }
+  }catch(e){}
+
   var moved=false;
   function go(){ if(moved)return; moved=true; location.replace(target); }
 
