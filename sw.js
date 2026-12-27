@@ -1,6 +1,6 @@
 /* مرشد المعلم — service worker
    يخزّن التطبيق على التليفون أول مرة يفتح بالنت، وبعد كده يفتح أوفلاين. */
-var CACHE = 'morshed-colors-v59';
+var CACHE = 'morshed-colors-v60';
 var ASSETS = [
   './',
   './index.html',
@@ -25,6 +25,12 @@ var ASSETS = [
   './icons/app-icon-512.png',
   './icons/app-icon-maskable-192.png',
   './icons/app-icon-maskable-512.png',
+  './prep-day-01-portrait.pdf','./prep-day-01-portrait.jpg',
+  './prep-day-02-portrait.pdf','./prep-day-02-portrait.jpg',
+  './prep-day-03-portrait.pdf','./prep-day-03-portrait.jpg',
+  './prep-day-04-landscape.pdf','./prep-day-04-landscape.jpg',
+  './prep-day-05-landscape.pdf','./prep-day-05-landscape.jpg',
+  './prep-day-06-landscape.pdf','./prep-day-06-landscape.jpg',
   './prep/models/m-olive.jpg',
   './prep/models/m-sandy.jpg',
   './prep/models/c-peach.jpg',
@@ -43,10 +49,6 @@ var ASSETS = [
   './prep-w1-p1.jpg','./prep-w1-p2.jpg','./prep-w1-p3.jpg','./prep-w1-p4.jpg','./prep-w1-p5.jpg',
   './prep-w1-l1.jpg','./prep-w1-l2.jpg','./prep-w1-l3.jpg','./prep-w1-l4.jpg','./prep-w1-l5.jpg',
   './print.html',
-  './prep-02-portrait-two-lessons.pdf','./prep-02-portrait-two-lessons.jpg',
-  './prep-03-portrait-week.pdf','./prep-03-portrait-week.jpg',
-  './prep-05-landscape-two-lessons.pdf','./prep-05-landscape-two-lessons.jpg',
-  './prep-06-landscape-week.pdf','./prep-06-landscape-week.jpg'
 ];
 
 self.addEventListener('install', function (e) {
