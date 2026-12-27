@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طباعة نموذج التحضير</title>
+<style>
+  @page{size:A4;margin:0}
+  html,body{margin:0;padding:0;background:#fff}
+  img{display:block;width:100%;height:auto}
+  .hint{font-family:"Tajawal",system-ui,sans-serif;font-size:14px;color:#0E2E36;text-align:center;padding:12px}
+  .bar{position:fixed;bottom:14px;left:50%;transform:translateX(-50%);display:flex;gap:8px;background:#22A89B;color:#fff;border:0;border-radius:999px;padding:12px 22px;font-family:inherit;font-size:15px;font-weight:800;box-shadow:0 6px 18px rgba(0,90,84,.3);cursor:pointer}
+  @media print{.hint,.bar{display:none}}
+</style>
+</head>
+<body>
+<div class="hint">لو مطلعش مربع الطباعة، دوس «طباعة» تحت.</div>
+<img id="p" alt="">
+<button class="bar" onclick="window.print()">طباعة</button>
+<script>
+(function(){
+  var q='';
+  try{q=(location.search||'').replace(/^\?/,'');}catch(e){}
+  var img='';
+  q.split('&').forEach(function(p){var kv=p.split('=');if(kv[0]==='i'){img=decodeURIComponent(kv[1]||'');}});
+  var im=document.getElementById('p');
+  im.onload=function(){setTimeout(function(){try{window.print();}catch(e){}},300);};
+  if(img)im.src=img;
+})();
+</script>
+</body>
+</html>
