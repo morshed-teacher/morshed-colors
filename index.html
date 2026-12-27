@@ -1169,6 +1169,8 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 .preppterms .ptab{flex:1 1 0;min-width:0;min-height:44px;font-size:10.5px;line-height:1.25;padding:6px 4px;border-radius:14px}
 .preppterms{position:sticky;top:112px;z-index:5;background:#fff;margin-top:6px;margin-bottom:2px;padding-top:2px;padding-bottom:6px}
 .prepwrap{padding-top:6px}
+.prepwrap.prepday{padding-top:8px}
+.prepday .daygrid{margin-top:0}
 .prepimgs img{display:block;width:100%;height:auto;margin:0;background:#fff}
 .daygrid{display:flex;align-items:stretch;gap:8px;margin:8px 16px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
 .daycell{flex:1 1 0;min-width:0;height:44px;display:flex;align-items:center;justify-content:center;background:#EDFAF9;border:1px solid #D3F0ED;border-radius:14px;font-weight:800;font-size:11.5px;line-height:1.15;color:#22A89B;text-align:center;padding:2px 3px;white-space:nowrap}
@@ -3008,11 +3010,10 @@ SC.prep=function(){
  }
  var body='',sub=perfSub();
  if(isDay){
-  sub=L('اللغة العربية','Arabic');
-  var cw=1;
+  sub=L('الأسبوع الأول','Week 1');
   var cells='';
   for(var i=0;i<5;i++){cells+='<div class="daycell'+(i===0?' daynow':'')+'">'+DAYS[i]+'</div>';}
-  body=sec(L('تحضير الأسبوع '+WEEKN[cw],'Week '+cw+' Preparation'),'')+'<div class="daygrid">'+cells+'</div>';
+  body='<div class="daygrid">'+cells+'</div>';
  }
  return '<div class="shead pvhead">'+hero(title,sub)+'</div>'+
   '<div class="wrap prepwrap'+(isDay?' prepday':'')+'">'+(tb?'<div class="terms pterms preppterms">'+tb+'</div>':'')+body+wrapClose;
