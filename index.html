@@ -1222,6 +1222,9 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 .mstrip::-webkit-scrollbar{display:none}
 .mslide{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;gap:10px}
 .mimg{display:block;width:100%;height:auto;background:#fff;border:1px solid #E6F5F3;border-radius:12px}
+.mimgfail{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:220px;border:1px dashed #CFE6E3;border-radius:12px;background:#F7FCFB;color:#22A89B;font-size:12.5px;text-align:center;padding:16px;cursor:pointer}
+.mimgfail b{font-weight:800}
+.mimgfail i{font-style:normal;font-size:11.5px;color:#9AA7AB}
 .mbtns{display:flex;gap:8px}
 .mbtn{flex:1 1 0;height:44px;border-radius:12px;border:1px solid #22A89B;background:#22A89B;color:#fff;font-family:inherit;font-size:14px;font-weight:800;display:flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer}
 .mbtn.ghost{background:#fff;color:#22A89B}
@@ -3109,7 +3112,7 @@ SC.prep=function(){
   var arr=S.mland?PREP_FORMS.l:PREP_FORMS.p,sl='';
   for(var j=0;j<arr.length;j++){
    sl+='<div class="mslide">'+
-    '<img class="mimg nomz" src="'+arr[j].f+'.jpg" alt="'+arr[j].t+'">'+
+    '<img class="mimg nomz" src="'+arr[j].f+'.jpg" alt="'+arr[j].t+'" onerror="window.__formImgFail(this)">'+
     '<div class="mrow">'+
      '<div class="mhint"><span class="marr">'+I.chevL+I.chevL+'</span><span>'+L('مرر يمينًا ويسارًا للتقليب','Swipe right or left to flip')+'</span></div>'+
      '<div class="macts">'+
@@ -3130,6 +3133,23 @@ function fitDayImg(){try{var d=document.querySelector('.prepday .dayimg');if(!d)
   var top=d.getBoundingClientRect().top+(window.pageYOffset||0);
   d.style.height=Math.max(180,Math.round((window.innerHeight||800)-top-bh))+'px';}catch(e){}}
 window.addEventListener('resize',fitDayImg);window.addEventListener('orientationchange',fitDayImg);
+window.__formImgFail=function(img){
+ try{
+  var base=(img.getAttribute('src')||'').split('?')[0];
+  if(!img.getAttribute('data-rt')){
+   img.setAttribute('data-rt','1');
+   img.src=base+'?r='+Date.now();
+   return;
+  }
+  var p=img.parentNode; if(!p)return;
+  if(p.querySelector('.mimgfail'))return;
+  var d=document.createElement('div'); d.className='mimgfail';
+  d.innerHTML='<b>الصورة مش بتحمّل</b><i>اضغط للمحاولة تاني</i>';
+  d.onclick=function(ev){try{ev.preventDefault();ev.stopPropagation();img.removeAttribute('data-rt');d.parentNode&&d.parentNode.removeChild(d);img.style.display='';img.src=base+'?r='+Date.now();}catch(e){}};
+  img.style.display='none';
+  p.insertBefore(d,img);
+ }catch(e){}
+};
 window.__prepImgFail=function(img){try{img.style.display='none';var f=img.parentNode.querySelector('.prepsoon');if(f)f.style.display='flex';}catch(e){}};
 document.addEventListener('click',function(e){
  var c=e.target&&e.target.closest?e.target.closest('.daycell'):null;
