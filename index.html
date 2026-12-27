@@ -2787,7 +2787,7 @@ SC.perf=function(){
  setTimeout(function(){try{perfPDF();}catch(e){}},60);
  return '<div class="shead pvhead">'+hero(L('الأداءات اليومية','Daily Performance'),L('الأداء الصفي والمنزلي اليومي','Daily class and home performance')+'<br>'+perfSub())+'</div>'+
  '<div class="wrap pweek">'+
- '<div class="wk1"><span class="wk1t">'+L('الأسبوع الأول','Week 1')+'</span><button type="button" class="wk1r" onclick="perfSolve()">'+L('حل الأداءات','Solve the drills')+'</button></div>'+
+ '<div class="wk1"><span class="wk1t">'+L('الأسبوع الأول','Week 1')+'</span><button type="button" class="wk1r" onclick="perfSolve()">'+L('إجابة الأداءات','Solve the drills')+'</button></div>'+
  '<div class="pvwrap" id="pvWrap"><div class="pvld">'+L('بيتحمّل…','Loading…')+'</div></div>'+
  '</div>';
 };
@@ -2859,7 +2859,7 @@ function assessToggle(){
  w.innerHTML='<div class="pvld">'+L('بيتحمّل…','Loading…')+'</div>';
  imgInline('pvWrapA',ASSESS_SOLVED?PV.solved:PV.assess);
  var b=document.querySelector('.wk1r');
- if(b)b.textContent=ASSESS_SOLVED?L('التقييم','The test'):L('حل التقييم','Solve the test');
+ if(b)b.textContent=ASSESS_SOLVED?L('التقييم','The test'):L('إجابة التقييم','Solve the test');
 }
 function perfSub(){return L('اللغة العربية · الصف الثاني الابتدائي · الترم الأول','Arabic · Grade 2 Primary · Term 1');}
 var PERF_SOLVED=false;
@@ -2875,7 +2875,7 @@ function perfSolve(){
  w.innerHTML='<div class="pvld">'+L('بيتحمّل…','Loading…')+'</div>';
  imgInline('pvWrap',PERF_SOLVED?PV.perfSolved:PV.perf);
  var b=document.querySelector('.wk1r');
- if(b)b.textContent=PERF_SOLVED?L('الأداءات','The drills'):L('حل الأداءات','Solve the drills');
+ if(b)b.textContent=PERF_SOLVED?L('الأداءات','The drills'):L('إجابة الأداءات','Solve the drills');
 }
 try{window.assessToggle=assessToggle;window.assessPDF=assessPDF;window.pdfInline=pdfInline;window.imgInline=imgInline;window.perfSolve=perfSolve;
     window.mrToast=toast;window.mrT=T;window.stickRow=stickRow;
@@ -2920,7 +2920,7 @@ SC.assess=function(){
  setTimeout(function(){try{assessPDF();}catch(e){}},60);
  return '<div class="shead pvhead">'+hero(L('التقييم الأسبوعي','Weekly Assessment'),perfSub())+'</div>'+
  '<div class="wrap pweek">'+
- '<div class="wk1"><span class="wk1t">'+L('الأسبوع الأول','Week 1')+'</span><button type="button" class="wk1r" onclick="assessToggle()">'+L('حل التقييم','Solve the test')+'</button></div>'+
+ '<div class="wk1"><span class="wk1t">'+L('الأسبوع الأول','Week 1')+'</span><button type="button" class="wk1r" onclick="assessToggle()">'+L('إجابة التقييم','Solve the test')+'</button></div>'+
  '<div class="pvwrap" id="pvWrapA"><div class="pvld">'+L('بيتحمّل…','Loading…')+'</div></div>'+
  '</div>';
 };
