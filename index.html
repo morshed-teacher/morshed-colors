@@ -1169,11 +1169,13 @@ document.addEventListener('dblclick',function(e){e.preventDefault();},{passive:f
 .preppterms .ptab{flex:1 1 0;min-width:0;min-height:44px;font-size:10.5px;line-height:1.25;padding:6px 4px;border-radius:14px}
 .preppterms{position:sticky;top:112px;z-index:5;background:#fff;margin-top:6px;margin-bottom:2px;padding-top:2px;padding-bottom:6px}
 .prepwrap{padding-top:6px}
-.prepwrap.prepday{padding-top:8px}
+.prepwrap.prepday{padding-top:2px}
 .prepday .daygrid{margin-top:0}
 .prepimgs img{display:block;width:100%;height:auto;margin:0;background:#fff}
-.daygrid{display:flex;align-items:stretch;gap:8px;margin:8px 16px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
-.daycell{flex:1 1 0;min-width:0;height:44px;display:flex;align-items:center;justify-content:center;background:#EDFAF9;border:1px solid #D3F0ED;border-radius:14px;font-weight:800;font-size:11.5px;line-height:1.15;color:#22A89B;text-align:center;padding:2px 3px;white-space:nowrap}
+.prepday .dayimg{margin-top:10px}
+.prepsoon{display:none;align-items:center;justify-content:center;padding:60px 16px;color:#9AA7AB;font-weight:700;font-size:13.5px;text-align:center;letter-spacing:.2px}
+.daygrid{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:2px 12px 0;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+.daycell{flex:0 0 auto;height:34px;display:flex;align-items:center;justify-content:center;background:#EDFAF9;border:1px solid #D3F0ED;border-radius:12px;font-weight:800;font-size:12px;line-height:1;color:#22A89B;text-align:center;padding:0 7px;white-space:nowrap}
 .daycell.daynow{color:#E5484D;border-color:#F6D5D7;background:#FEF3F4}
 .clubview .pmk-edit{display:block;margin:12px auto 0;border:1.5px solid #22A89B;background:#fff;color:#22A89B;border-radius:12px;font-family:inherit;font-weight:800;font-size:13px;padding:10px 26px;cursor:pointer}
 .clubview .clbar{gap:2px;margin:0 10px 12px;border-radius:24px;border:0;padding:9px 6px calc(9px + env(safe-area-inset-bottom));background:linear-gradient(135deg,#E3F7FC 0%,#E3FBF9 100%);box-shadow:0 10px 26px rgba(0,90,84,.14)}
@@ -1436,7 +1438,7 @@ var SECS=[
  {k:'packet',n:'ملزمة المرشد',e:'Morshed Booklet',ic:'doc'}];
 var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
 var CURRENT_WEEK={1:3,2:1};
-var S={stage:1,sub:0,grade:2,term:1,day:0,pday:0,ptab:-1,mimgSrc:'',mimgTitle:'',read:false,mute:false,dim:2,fs:1,vib:true};
+var S={stage:1,sub:0,grade:2,term:1,day:0,pday:0,ptab:-1,dsel:-1,mimgSrc:'',mimgTitle:'',read:false,mute:false,dim:2,fs:1,vib:true};
 try{var _mc=JSON.parse(localStorage.getItem('mr_cls')||'[]');if(Array.isArray(_mc)&&_mc.length){S.grade=_mc[0].g;S.sub=_mc[0].s;}}catch(e){}
 function specSubs(){var sp='';try{sp=localStorage.getItem('tspec')||'';}catch(e){}
  if(sp==='اللغة الإنجليزية')return [1];
@@ -3011,9 +3013,15 @@ SC.prep=function(){
  var body='',sub=perfSub();
  if(isDay){
   sub=L('الأسبوع الأول','Week 1');
+  var todayIdx=(new Date()).getDay();
+  var sel=(S.dsel>=0&&S.dsel<=4)?S.dsel:(todayIdx<5?todayIdx:-1);
   var cells='';
-  for(var i=0;i<5;i++){cells+='<div class="daycell'+(i===0?' daynow':'')+'">'+DAYS[i]+'</div>';}
+  for(var i=0;i<5;i++){cells+='<div class="daycell'+(i===sel?' daynow':'')+'" data-di="'+i+'">'+DAYS[i]+'</div>';}
   body='<div class="daygrid">'+cells+'</div>';
+  if(sel>=0){
+   body+='<div class="prepimgs dayimg"><img src="prep-w1-p'+(sel+1)+'.jpg" alt="" onerror="window.__prepImgFail(this)">'+
+    '<div class="prepsoon">'+L('التحضير لسه','Prep is coming')+'</div></div>';
+  }
  }
  return '<div class="shead pvhead">'+hero(title,sub)+'</div>'+
   '<div class="wrap prepwrap'+(isDay?' prepday':'')+'">'+(tb?'<div class="terms pterms preppterms">'+tb+'</div>':'')+body+wrapClose;
@@ -3023,8 +3031,16 @@ document.addEventListener('click',function(e){
  if(!b)return;
  if(document.querySelector('.prepday')){
   e.preventDefault();e.stopPropagation();
-  S.ptab=-1;render();
+  S.ptab=-1;S.dsel=-1;render();
  }
+},true);
+window.__prepImgFail=function(img){try{img.style.display='none';var f=img.parentNode.querySelector('.prepsoon');if(f)f.style.display='flex';}catch(e){}};
+document.addEventListener('click',function(e){
+ var c=e.target&&e.target.closest?e.target.closest('.daycell'):null;
+ if(!c||c.dataset.di===undefined)return;
+ if(!document.querySelector('.prepday'))return;
+ e.preventDefault();e.stopPropagation();
+ S.dsel=+c.dataset.di;render();
 },true);
 var ZOOMI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H4.5A1.5 1.5 0 0 0 3 4.5V9"/><path d="M15 3h4.5A1.5 1.5 0 0 1 21 4.5V9"/><path d="M21 15v4.5a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M9 21H4.5A1.5 1.5 0 0 1 3 19.5V15"/></svg>';
 SC.zoom=function(){
@@ -3263,7 +3279,7 @@ view.addEventListener('click',function(ev){
   return;}
  if(d.fs!==undefined){S.fs=+d.fs;applyFs();saveSet();tick();render();return;}
  if(d.dim){S.dim=+d.dim;saveSet();tick();render();return;}
- if(d.ptab!==undefined){tick();S.ptab=+d.ptab;render();return;}
+ if(d.ptab!==undefined){tick();S.ptab=+d.ptab;S.dsel=-1;render();return;}
  if(d.orient!==undefined){tick();S.orient=+d.orient;render();return;}
  if(d.mimg!==undefined){tick();S.mimgSrc=d.mimg;S.mimgTitle=d.mt||'';go('mview');return;}
   if(d.clubpost!==undefined){var inp=document.getElementById('cstxt')||document.getElementById('clubin');var v=inp?(inp.value||'').trim():((clubDraft||'').trim());if(!v&&!clubImg){toast('اكتب حاجة الأول');return;}
