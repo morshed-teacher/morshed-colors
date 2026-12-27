@@ -1431,7 +1431,7 @@ var SECS=[
  {k:'packet',n:'ملزمة المرشد',e:'Morshed Booklet',ic:'doc'}];
 var DAYS=['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس'];
 var CURRENT_WEEK={1:3,2:1};
-var S={stage:1,sub:0,grade:2,term:1,day:0,pday:0,ptab:0,mimgSrc:'',mimgTitle:'',read:false,mute:false,dim:2,fs:1,vib:true};
+var S={stage:1,sub:0,grade:2,term:1,day:0,pday:0,ptab:-1,mimgSrc:'',mimgTitle:'',read:false,mute:false,dim:2,fs:1,vib:true};
 try{var _mc=JSON.parse(localStorage.getItem('mr_cls')||'[]');if(Array.isArray(_mc)&&_mc.length){S.grade=_mc[0].g;S.sub=_mc[0].s;}}catch(e){}
 function specSubs(){var sp='';try{sp=localStorage.getItem('tspec')||'';}catch(e){}
  if(sp==='اللغة الإنجليزية')return [1];
@@ -2995,12 +2995,32 @@ var PREP_COVERS=[
  {t:'غلاف التحضير — ليلكي',e:'Cover — Lilac',img:'prep/models/c-lilac.jpg'}];
 var ptabNames=function(){return [L('التحضير اليومي','Daily Preparation'),L('نماذج لكشكول التحضير للطباعة','Prep Notebook Templates'),L('نماذج لغلاف التحضير للطباعة','Prep Cover Templates')];};
 SC.prep=function(){
- var nm=ptabNames(),tb='';
- for(var k=0;k<3;k++){tb+='<button class="term ptab'+(S.ptab===k?' on':'')+'" data-ptab="'+k+'">'+nm[k]+'</button>';}
- var body=(S.ptab===0)?'<div class="pvimgs prepimgs"><img src="prep-w1-p1.jpg" alt=""></div>':'';
- return '<div class="shead pvhead">'+hero(L('التحضير','Preparation'),perfSub())+'</div>'+
-  '<div class="wrap prepwrap"><div class="terms pterms preppterms">'+tb+'</div>'+body+wrapClose;
+ var p=(S.ptab===0||S.ptab===1||S.ptab===2)?S.ptab:-1;
+ var isDay=(p===0);
+ var title=isDay?L('التحضير اليومي','Daily Preparation'):L('التحضير','Preparation');
+ var tb='';
+ if(!isDay){
+  var nm=ptabNames();
+  for(var k=0;k<3;k++){tb+='<button class="term ptab'+(S.ptab===k?' on':'')+'" data-ptab="'+k+'">'+nm[k]+'</button>';}
+ }
+ var body='';
+ if(isDay){
+  var CAL='<span class="wcal"><svg width="38" height="38" viewBox="0 0 40 40" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="9" width="28" height="25" rx="4"/><path d="M6 16h28"/><path d="M14 5v6"/><path d="M26 5v6"/></svg></span>';
+  for(var i=0;i<5;i++){
+   body+=card({t:DAYS[i],s:'',icon:CAL,attrs:' data-day="'+i+'"'});
+  }
+ }
+ return '<div class="shead pvhead">'+hero(title,perfSub())+'</div>'+
+  '<div class="wrap prepwrap'+(isDay?' prepday':'')+'">'+(tb?'<div class="terms pterms preppterms">'+tb+'</div>':'')+body+wrapClose;
 };
+document.addEventListener('click',function(e){
+ var b=e.target&&e.target.closest?e.target.closest('.back'):null;
+ if(!b)return;
+ if(document.querySelector('.prepday')){
+  e.preventDefault();e.stopPropagation();
+  S.ptab=-1;render();
+ }
+},true);
 var ZOOMI='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H4.5A1.5 1.5 0 0 0 3 4.5V9"/><path d="M15 3h4.5A1.5 1.5 0 0 1 21 4.5V9"/><path d="M21 15v4.5a1.5 1.5 0 0 1-1.5 1.5H15"/><path d="M9 21H4.5A1.5 1.5 0 0 1 3 19.5V15"/></svg>';
 SC.zoom=function(){
  var src=S.bigSrc||'';
